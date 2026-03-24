@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator Layout</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="calculator">
+      <div class="input-container">
+        <span id="num1-el">8</span>
+        <span id="num2-el">2</span>
+      </div>
+
+      <div class="row">
+        <button id="add-el" onclick="Addition()">Add</button>
+        <button id="subtract-el" onclick="Subtraction()">Subtract</button>
+        <button id="divid-el" onclick="Division()">Divide</button>
+      </div>
+
+      <div class="row">
+        <button id="multiply-el" onclick="Multiplication()">Multiply</button>
+      </div>
+
+      <div class="result-container">
+        <p id="sum-el">Sum:</p>
+        <div class="result-underline"></div>
+      </div>
+    </div>
+    <script src="simple_calc.js"></script>
+  </body>
+</html>

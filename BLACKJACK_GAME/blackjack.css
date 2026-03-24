@@ -1,0 +1,72 @@
+body {
+    /* The signature green poker table color */
+    background-image: radial-gradient(circle, #066e38, #054d26);
+    background-color: #066e38;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+}
+
+.game-container {
+    max-width: 400px;
+}
+
+h1 {
+    /* The golden-yellow title color from the image */
+    color: #eec12f;
+    font-size: 80px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 35px;
+    font-style: italic;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* Specific spacing for the sum at the bottom */
+#sum-el {
+    margin-top: 25px;
+}
+button {
+    color: #016f32; /* Dark green text to contrast with yellow */
+    background-color: #eec12f; /* Golden yellow to match your title */
+    width: 200px;
+    padding: 15px 0;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer; /* Changes the arrow to a hand (The Pointer) */
+    margin-top: 20px;
+    transition: transform 0.2s ease; /* Smooth transition for the hover effect */
+}
+
+/* Hover Effect: Makes the button slightly larger when you mouse over it */
+button:hover {
+    background-color: #eec12f; /* A slightly lighter yellow */
+    transform: scale(1.05); /* Grows by 5% */
+    color: aliceblue;
+}
+
+/* Optional Pulse Animation */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(238, 193, 47, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(238, 193, 47, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(238, 193, 47, 0); }
+}
+
+button {
+    animation: pulse 2s infinite; /* Button will constantly pulse gently */
+}
+.black {
+    color: #0b1f3a;
+}

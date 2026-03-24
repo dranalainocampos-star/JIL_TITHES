@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JIL Iligan City - Tithe Statement Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 30px;
+        background-color: #f4f4f9;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .controls-container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        width: 100%;
+        max-width: 750px;
+        box-sizing: border-box;
+        text-align: center;
+      }
+
+      .upload-section {
+        background: #eef2ff;
+        border: 2px dashed #122b7c;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      input[type="file"] {
+        margin-top: 10px;
+        font-size: 15px;
+      }
+
+      input[type="text"] {
+        padding: 12px;
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+        margin-top: 10px;
+      }
+
+      #searchResults {
+        margin-top: 10px;
+        list-style: none;
+        padding: 0;
+        max-height: 200px;
+        overflow-y: auto;
+        text-align: left;
+      }
+
+      #searchResults li {
+        padding: 12px;
+        background: #eee;
+        margin-bottom: 5px;
+        cursor: pointer;
+        border-radius: 4px;
+        font-weight: bold;
+      }
+
+      #searchResults li:hover {
+        background: #ddd;
+      }
+
+      /* --- EXACT RECEIPT UI STYLING --- */
+      #receipt-wrapper {
+        display: none;
+        width: 100%;
+        max-width: 800px;
+      }
+      #receipt-content {
+        background: white;
+        padding: 40px 50px;
+        color: #122b7c;
+        font-family: "Arial", sans-serif;
+        box-sizing: border-box;
+      }
+
+      .navy-text {
+        color: #122b7c;
+      }
+      .navy-line {
+        border-top: 3px solid #122b7c;
+        margin: 10px 0;
+      }
+      .thin-navy-line {
+        border-top: 1px solid #122b7c;
+        margin: 10px 0;
+      }
+
+      .header-title-container {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 5px;
+      }
+
+      .header-year {
+        font-family: "Arial Black", sans-serif;
+        font-size: 52px;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: -2px;
+        font-style: italic;
+      }
+      .header-title {
+        font-size: 26px;
+        font-weight: bold;
+        margin: 0;
+      }
+      .header-subtitle {
+        text-align: center;
+        font-size: 14px;
+        margin: 0;
+        line-height: 1.4;
+      }
+
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 25px;
+        margin-bottom: 20px;
+      }
+      .info-row p {
+        margin: 0;
+        font-size: 16px;
+      }
+      .info-row span {
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      .summary-text {
+        text-align: center;
+        font-size: 14px;
+        margin: 20px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+      }
+      th,
+      td {
+        border: 1px solid #122b7c;
+        padding: 10px 12px;
+        text-align: left;
+        font-size: 14px;
+      }
+      th {
+        font-weight: bold;
+      }
+
+      .footer-text {
+        text-align: center;
+        font-size: 14px;
+        margin-top: 20px;
+      }
+      .verse {
+        text-align: center;
+        font-size: 14px;
+        font-weight: bold;
+        font-style: italic;
+        margin-top: 15px;
+        padding: 0 40px;
+        line-height: 1.5;
+      }
+
+      .btn-container {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .action-btn {
+        flex: 1;
+        background-color: #122b7c;
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+      }
+      .action-btn:hover {
+        background-color: #0b1a4a;
+      }
+
+      @media print {
+        body {
+          background: white;
+          margin: 0;
+          padding: 0;
+          display: block;
+        }
+        .controls-container,
+        .btn-container {
+          display: none !important;
+        }
+        #receipt-wrapper {
+          display: block !important;
+          width: 100%;
+          max-width: 100%;
+        }
+        #receipt-content {
+          padding: 20px;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controls-container">
+      <div class="upload-section">
+        <h3 style="margin-top: 0; color: #122b7c">1. Upload Your TSV File</h3>
+        <p style="font-size: 14px; color: #555; margin-bottom: 10px">
+          Click below and select your
+          <strong>TITHERS-TITHES-2025-Tithes.tsv</strong> file.
+        </p>
+        <input type="file" id="fileUpload" accept=".tsv, .txt, .csv" />
+      </div>
+
+      <h3 style="margin-top: 0">2. Search Tither's Name</h3>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Please upload the file first..."
+        onkeyup="searchPerson()"
+        disabled
+      />
+      <ul id="searchResults"></ul>
+    </div>
+
+    <div id="receipt-wrapper">
+      <div id="receipt-content">
+        <div class="header-title-container navy-text">
+          <h1 class="header-year">2025</h1>
+          <h2 class="header-title">TITHES & OFFERING STATEMENT</h2>
+        </div>
+        <div class="navy-line"></div>
+        <p class="header-subtitle navy-text">
+          Jesus Is Lord Church - Iligan City<br />
+          Pedro Permites Road, San Miguel, Iligan City
+        </p>
+        <div class="thin-navy-line"></div>
+
+        <div class="info-row navy-text">
+          <p>Name: <span id="r-name"></span></p>
+          <p>Date Issued: <span id="r-date"></span></p>
+        </div>
+
+        <p class="summary-text navy-text">
+          This is a summary of your total giving for the year. We prayerfully
+          appreciate your<br />faithfulness and generosity.
+        </p>
+        <div class="navy-line"></div>
+
+        <table class="navy-text">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Tithes</th>
+              <th>Offering</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="r-items"></tbody>
+        </table>
+
+        <p class="footer-text navy-text">
+          Thank you for your faithful giving and support throughout the year.
+        </p>
+        <p class="verse navy-text">
+          "Each of you should give what you have decided in your heart to give,
+          not reluctantly or under compulsion, for God loves a cheerful giver."
+          – 2 Corinthians 9:7
+        </p>
+      </div>
+
+      <div class="btn-container">
+        <button class="action-btn" onclick="downloadPDF()">
+          ⬇ Download PDF
+        </button>
+        <button class="action-btn" onclick="window.print()">
+          🖨 Print / Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const monthsList = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
+      let clients = [];
+      let currentSelectedClient = null;
+
+      // --- AUTOMATIC FILE UPLOAD LOGIC ---
+      document
+        .getElementById("fileUpload")
+        .addEventListener("change", function (e) {
+          const file = e.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = function (event) {
+            const contents = event.target.result;
+            clients = parseSpreadsheetData(contents);
+
+            // Enable the search box
+            const searchInput = document.getElementById("searchInput");
+            searchInput.disabled = false;
+            searchInput.placeholder = "Search name (e.g. Almacen)...";
+            searchInput.focus();
+
+            alert(
+              `Success! Loaded ${clients.length} names from the TSV file. You can now search.`,
+            );
+          };
+          reader.readAsText(file);
+        });
+
+      function parseSpreadsheetData(rawData) {
+        const lines = rawData.trim().split("\n");
+        const parsedClients = [];
+
+        // Check if tab separated or comma separated
+        const separator = lines[0].includes("\t") ? "\t" : ",";
+
+        lines.forEach((line, index) => {
+          const cols = line.split(separator);
+
+          if (cols.length < 2) return;
+
+          const name = cols[1] ? cols[1].replace(/"/g, "").trim() : "";
+
+          // Ignore empty names or header rows
+          if (
+            name === "" ||
+            name.toLowerCase().includes("jesus is lord") ||
+            name.toLowerCase() === "name"
+          )
+            return;
+
+          let monthlyTithes = [];
+          let calculatedTithe = 0;
+
+          for (let i = 0; i < 12; i++) {
+            let val = cols[i + 2] ? cols[i + 2].replace(/"/g, "").trim() : "0";
+            let num = parseFloat(val.replace(/,/g, "")) || 0;
+            monthlyTithes.push(num);
+            calculatedTithe += num;
+          }
+
+          let totalTithe = cols[14]
+            ? parseFloat(cols[14].replace(/"/g, "").trim().replace(/,/g, "")) ||
+              0
+            : calculatedTithe;
+          let totalOffering = cols[15]
+            ? parseFloat(cols[15].replace(/"/g, "").trim().replace(/,/g, "")) ||
+              0
+            : 0;
+          let grandTotal = cols[16]
+            ? parseFloat(cols[16].replace(/"/g, "").trim().replace(/,/g, "")) ||
+              0
+            : totalTithe + totalOffering;
+
+          const options = { year: "numeric", month: "long", day: "numeric" };
+          const issueDate = new Date().toLocaleDateString("en-US", options);
+
+          parsedClients.push({
+            name: name,
+            date: issueDate,
+            monthlyTithes: monthlyTithes,
+            totalTithe: totalTithe,
+            totalOffering: totalOffering,
+            total: grandTotal,
+          });
+        });
+        return parsedClients;
+      }
+
+      function searchPerson() {
+        const input = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const resultsUl = document.getElementById("searchResults");
+        resultsUl.innerHTML = "";
+
+        if (input === "") return;
+        const filteredClients = clients.filter((c) =>
+          c.name.toLowerCase().includes(input),
+        );
+
+        filteredClients.forEach((client) => {
+          const li = document.createElement("li");
+          li.textContent = `${client.name}`;
+          li.onclick = () => generateReceipt(client);
+          resultsUl.appendChild(li);
+        });
+      }
+
+      function generateReceipt(client) {
+        currentSelectedClient = client;
+
+        document.getElementById("r-name").textContent = client.name;
+        document.getElementById("r-date").textContent = client.date;
+
+        const tbody = document.getElementById("r-items");
+        let tableHTML = "";
+
+        for (let i = 0; i < 12; i++) {
+          let tithe = client.monthlyTithes[i];
+          let displayTithe = tithe > 0 ? tithe.toFixed(2) : "0";
+
+          tableHTML += `
+                    <tr>
+                        <td>${monthsList[i]}</td>
+                        <td>${displayTithe}</td>
+                        <td>0</td>
+                        <td>${displayTithe}</td>
+                    </tr>
+                `;
+        }
+
+        let displayTotalTithe =
+          client.totalTithe > 0
+            ? "Php " +
+              client.totalTithe.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })
+            : "0";
+        let displayTotalOffering =
+          client.totalOffering > 0
+            ? "Php " +
+              client.totalOffering.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })
+            : "0";
+        let displayGrandTotal =
+          client.total > 0
+            ? "Php " +
+              client.total.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })
+            : "0";
+
+        tableHTML += `
+                <tr>
+                    <td>Annual Summary</td>
+                    <td>${displayTotalTithe}</td>
+                    <td>${displayTotalOffering}</td>
+                    <td>${displayGrandTotal}</td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="font-weight: bold; border-right: none;">TOTAL:</td>
+                    <td style="font-weight: bold;">${displayGrandTotal}</td>
+                </tr>
+            `;
+
+        tbody.innerHTML = tableHTML;
+
+        document.getElementById("receipt-wrapper").style.display = "block";
+        document.getElementById("searchResults").innerHTML = "";
+        document.getElementById("searchInput").value = "";
+      }
+
+      function downloadPDF() {
+        if (!currentSelectedClient) return;
+
+        const element = document.getElementById("receipt-content");
+        const originalWidth = element.style.width;
+        element.style.width = "750px";
+        element.style.maxWidth = "none";
+
+        const safeFileName = currentSelectedClient.name
+          .replace(/[^a-z0-9]/gi, "_")
+          .toLowerCase();
+
+        const opt = {
+          margin: 0.3,
+          filename: `2025_Statement_${safeFileName}.pdf`,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, scrollX: 0, scrollY: 0 },
+          jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
+          pagebreak: { mode: "avoid-all" },
+        };
+
+        html2pdf()
+          .set(opt)
+          .from(element)
+          .save()
+          .then(() => {
+            element.style.width = originalWidth;
+            element.style.maxWidth = "800px";
+          });
+      }
+    </script>
+  </body>
+</html>

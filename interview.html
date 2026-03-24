@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dran's Interview Cheat Sheet</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card-bg: #1e293b;
+        --text: #f1f5f9;
+        --accent: #38bdf8;
+        --highlight: #fde047;
+        --tag-bg: #334155;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 10px;
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        width: 100%;
+        padding: 5px 0;
+        z-index: 10;
+      }
+
+      #searchBar {
+        width: 90%;
+        max-width: 700px;
+        padding: 10px 15px;
+        font-size: 1rem;
+        border-radius: 12px;
+        border: 2px solid #334155;
+        background: #0f172a;
+        color: white;
+        outline: none;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      #searchBar:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 800px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        border-top: 4px solid var(--accent);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        animation: slideUp 0.3s ease-out;
+        line-height: 1.4;
+      }
+
+      .category-tag {
+        display: inline-block;
+        background: var(--tag-bg);
+        color: var(--accent);
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        letter-spacing: 0.05em;
+      }
+
+      .card h3 {
+        margin: 0 0 10px 0;
+        color: white;
+        font-size: 1.1rem;
+      }
+
+      .card p {
+        line-height: 1.5;
+        font-size: 0.9rem;
+        color: #cbd5e1;
+        white-space: pre-line;
+        margin: 0;
+      }
+
+      .kb-hint {
+        font-size: 0.75rem;
+        color: #64748b;
+        margin-top: 5px;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      mark {
+        background: var(--highlight);
+        color: black;
+        padding: 0 2px;
+        border-radius: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <input
+        type="text"
+        id="searchBar"
+        placeholder="Search keywords (e.g. 'WordPress', 'AI', 'Kimchi')..."
+        autofocus
+      />
+      <div class="kb-hint">
+        Press <b>ESC</b> to clear | <b>ENTER</b> to focus search
+      </div>
+    </div>
+
+    <div class="container" id="results"></div>
+
+    <script>
+      const interviewData = [
+        {
+          isFixed: true,
+          cat: "Introduction",
+          q: "Tell me about yourself",
+          a: "Hi, my name is Dran. I’m a graphic designer and web designer from the Philippines. I have experience creating social media graphics, branding materials, and websites using tools like Adobe Photoshop, Figma, Canva and WordPress with Elementor.\n\nI’ve worked on projects where I designed website layouts, marketing graphics, and helped manage website content. I also enjoy learning new tools, including AI design tools, to improve my workflow and creativity.\n\nI’m someone who is detail-oriented, willing to learn, and I always try to improve my skills so I can contribute better to the team and clients.",
+        },
+        {
+          cat: "Motivation",
+          q: "Why do you want this job?",
+          a: "I’m interested in this role because it combines both graphic design and web design, which are areas I really enjoy. I like creating visuals that help businesses communicate their message clearly online.\n\nI’m also excited about the opportunity to work with digital marketing materials because it allows me to grow my design skills in real-world projects. I’m always hungry to learn new tools and improve my workflow, so I believe this role would help me develop further while contributing to the clients.",
+        },
+        {
+          cat: "Tools",
+          q: "What design tools do you use?",
+          a: "I mainly use Adobe Photoshop and Canva for graphic design work such as social media graphics, banners, and branding materials.\n\nFor web design, I work with WordPress, particularly Elementor, to build and manage website pages.\n\nI also use tools like Figma when planning layouts and design structure. Recently, I’ve also been exploring AI tools to generate creative ideas and speed up parts of the design process.",
+        },
+        {
+          cat: "Workflow",
+          q: "What is your design process?",
+          a: "My design process usually starts with understanding the purpose of the design and the target audience. I look at the brand style, colors, and message that needs to be communicated. I look for inspos online or even ask AI.\n\nThen I create initial layouts or concepts using tools like Photoshop, Canva, or Figma. After that, I refine the design based on feedback and make sure it’s visually balanced, clear, and aligned with the brand.\n\nIf it’s for a website, I then implement the design in WordPress and make sure it looks good across devices.",
+        },
+        {
+          cat: "Technical",
+          q: "Experience with WordPress or Shopify?",
+          a: "Yes, I have experience working with WordPress. I’ve used it to develop and manage website pages, upload content, and customize layouts using Elementor.\n\nI’m comfortable uploading images, updating pages, and making sure the visuals are optimized for the website. I also do small CSS tweaks when needed to adjust styling or improve the layout.\n\nIn Shopify, I don’t have direct experience working with Shopify yet, but I’m familiar with the platform and how it works, and I’m confident I can learn it quickly.",
+        },
+        {
+          cat: "AI Tools",
+          q: "How do you use AI tools in design?",
+          a: "I use AI tools mainly for generating creative ideas, concept references, or visual inspiration. Sometimes they help speed up brainstorming for layouts or graphics. \n\nI've explored tools like ChatGPT, Canva AI, Gemini Pro, and Blackbox. However, I still refine and finalize the design manually to make sure the final result matches the brand and quality standards.",
+        },
+        {
+          cat: "deadline",
+          q: "How do you handle deadlines?",
+          a: "I try to organize my tasks and prioritize work based on deadlines. I break projects into smaller steps so I can manage my time more efficiently.\n\nI also make sure to communicate early if something needs clarification so I can avoid delays and deliver the work on time.",
+        },
+        {
+          cat: "feedback and revisions",
+          q: "How do you handle feedback or revisions?",
+          a: "I see feedback as an important part of the design process. It helps improve the final output and ensures the design meets the client’s expectations. When I receive feedback, I review the suggestions carefully and make adjustments while still maintaining good design structure and brand consistency.",
+        },
+        {
+          cat: "Questions for them",
+          q: "Do you have questions for us?",
+          a: "1. What kind of design projects would I mostly be working on in this role?\n2. What tools or workflow does the team usually use for design collaboration?\n3. What would success look like for this role during the 4-month project?",
+        },
+        {
+          cat: "Strengths",
+          q: "What are your strengths / What makes a design good?",
+          a: "My Adaptability & Willingness to Learn - Design trends, tools, and technologies change constantly. Being able to learn new software, techniques, or approaches quickly is I think my major strength.\n\nTo me, a good design is one that communicates the message clearly. It should be visually balanced, consistent with the brand, and user-friendly (especially for web).",
+        },
+        {
+          cat: "Weaknesses",
+          q: "What is your weakness?",
+          a: "One thing I’m currently improving is expanding my technical skills in web development. I regularly study coding to explore new frameworks and languages so I can better understand how designs are implemented on websites.",
+        },
+        {
+          cat: "Career Path",
+          q: "Why are you leaving your previous role? / Focus on Growth",
+          a: "“I enjoyed my time at my previous role, but I felt it was the right time to look for new challenges where I could grow my skills in web and graphic design and contribute to more complex projects.”",
+        },
+        {
+          cat: "Graphic Design",
+          q: "Tell me about a Graphic Design Project (Kimchi Product)",
+          a: "One of my recent projects was creating the branding and packaging design for a kimchi product. The challenge was to make the packaging visually appealing and modern while reflecting the authentic, traditional feel of the product.\n\nI started by researching competitors and the target audience, then designed the logo, labels, and promotional materials using Adobe Illustrator and Photoshop. I carefully chose colors and typography to stand out on shelves while keeping it culturally authentic. Seeing my design now displayed in shops makes me so happy—it’s rewarding to see something I created being part of people’s everyday lives.",
+        },
+        {
+          cat: "Web Design",
+          q: "Tell me about a Web Design Project (Heartfelt AI)",
+          a: "I recently built the site for Heartfelt, an AI-driven music publishing platform for my client Rick. The goal was to create a modern, professional site that clearly communicates what Heartfelt does — helping artists publish and monetize music using AI.\n\nI started with wireframes and UI design in Figma to establish layout and user flow, then built the site in WordPress using Elementor to ensure responsiveness and performance. On the site, I created a music player for users to listen to tracks, a Bible page, and a prayer wall page, making it both functional and engaging for the platform’s community. Rick was happy with the final result, and it’s fulfilling to see the site live.",
+        },
+        {
+          cat: "Work Experience",
+          q: "Can you walk us through your work experience?",
+          keywords:
+            "history brilliant art multimedia network freelance youtube background",
+          a: "For local experience, I worked with DTI (Department of Trade and Industry - Lanao del Norte). My role focused on creating product labels, logos, and social media posters for promotions. I also assisted with design-related task to support local businesses.\n\nCurrently, I’m a coordinator for a Multimedia Arts Network in Jesus is Lord Church . I design promotional materials and collaborate with different teams to translate creative ideas into visuals.\n\nIn the international and freelance space, I create marketing materials, social media ads, websites, web apps, working closely with international clients to bring their specific visions to life.\n\nFinally, I’ve handled project-based web design roles, where I built websites, managed CMS platforms, and created custom layouts.",
+        },
+        {
+          cat: "Project Challenge",
+          q: "Describe a challenge on a project and how you overcame it",
+          a: "I recently built the website for Heartfelt, an AI-driven music publishing platform for my client Rick. The main challenges were presenting multiple features clearly — like the music player, Bible page, and prayer wall — making the site responsive across all devices, and ensuring interactive components were intuitive.\n\nI overcame this by planning a clean layout in Figma, using Elementor for responsive design, optimizing assets, and iterating the interface based on client feedback. The result is a smooth, user-friendly website that helps Heartfelt connect effectively with artists and their audience.",
+        },
+        {
+          cat: "Unique Qualities",
+          q: "What unique qualities, skills, or qualifications do you have that you believe would benefit the company?",
+          a: "I bring a strong combination of design creativity and technical execution, which allows me to not only create visually engaging layouts but also implement them accurately across platforms. My experience working with both local and international clients has trained me to adapt quickly, communicate clearly, and deliver high-quality work under different standards and expectations.",
+        },
+      ];
+
+      const searchBar = document.getElementById("searchBar");
+      const resultsContainer = document.getElementById("results");
+
+      function displayResults(filterText = "") {
+        const term = filterText.toLowerCase().trim();
+
+        let filtered = interviewData.filter(
+          (item) =>
+            item.q.toLowerCase().includes(term) ||
+            item.a.toLowerCase().includes(term) ||
+            item.cat.toLowerCase().includes(term),
+        );
+
+        filtered.sort((a, b) => {
+          if (!term) return (b.isFixed ? 1 : 0) - (a.isFixed ? 1 : 0);
+          let scoreA = 0,
+            scoreB = 0;
+          if (a.q.toLowerCase().includes(term)) scoreA += 100;
+          if (b.q.toLowerCase().includes(term)) scoreB += 100;
+          if (a.cat.toLowerCase().includes(term)) scoreA += 50;
+          if (b.cat.toLowerCase().includes(term)) scoreB += 50;
+          if (a.a.toLowerCase().includes(term)) scoreA += 10;
+          if (b.a.toLowerCase().includes(term)) scoreB += 10;
+          return scoreB - scoreA;
+        });
+
+        resultsContainer.innerHTML = filtered
+          .map((item) => {
+            let question = item.q;
+            let answer = item.a;
+            if (term) {
+              const regex = new RegExp(`(${term})`, "gi");
+              question = question.replace(regex, "<mark>$1</mark>");
+              answer = answer.replace(regex, "<mark>$1</mark>");
+            }
+            return `
+            <div class="card">
+                <span class="category-tag">${item.cat}</span>
+                <h3>${question}</h3>
+                <p>${answer}</p>
+            </div>
+          `;
+          })
+          .join("");
+      }
+
+      searchBar.addEventListener("input", (e) =>
+        displayResults(e.target.value),
+      );
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          searchBar.value = "";
+          displayResults();
+        }
+        if (e.key === "Enter") {
+          searchBar.focus();
+        }
+      });
+
+      displayResults();
+    </script>
+  </body>
+</html>
